@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volaria's IELTS 8.0: Logic & Trap Avoidance</title>
+    <style>
+        :root {
+            --primary: #2b2d42;
+            --secondary: #8d99ae;
+            --accent: #d90429;
+            --success: #2b9348;
+            --warning: #f4a261;
+            --bg: #edf2f4;
+        }
+        body { 
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; 
+            background-color: var(--bg); 
+            margin: 0; 
+            padding: 20px; 
+            color: #333; 
+            line-height: 1.6;
+        }
+        .container { 
+            max-width: 850px; 
+            margin: 0 auto; 
+            background: #fff; 
+            padding: 40px; 
+            border-radius: 12px; 
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05); 
+        }
+        h1 { 
+            color: var(--primary); 
+            text-align: center; 
+            border-bottom: 3px solid var(--accent); 
+            padding-bottom: 15px; 
+        }
+        .message-to-student {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px 20px;
+            margin: 20px 0 30px 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 16px;
+        }
+        .drill-container {
+            margin-bottom: 40px;
+            border: 1px solid #dfe4ea;
+            border-radius: 8px;
+            background: #fff;
+            overflow: hidden;
+        }
+        .drill-header {
+            background: var(--primary);
+            color: #fff;
+            padding: 12px 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .trap-warning {
+            background: var(--warning);
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 14px;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+        .text-area {
+            padding: 25px;
+            background: #f8f9fa;
+            font-size: 16.5px;
+            border-bottom: 2px solid #e9ecef;
+            line-height: 1.8;
+            font-family: 'Georgia', serif;
+        }
+        .question-area {
+            padding: 25px;
+        }
+        .question {
+            font-weight: bold;
+            font-size: 17px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .option {
+            padding: 15px;
+            border: 2px solid #ced4da;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 16px;
+        }
+        .option:hover {
+            border-color: #457b9d;
+            background: #f1faee;
+        }
+        .option.correct {
+            border-color: var(--success);
+            background: #e8f8f5;
+            color: var(--success);
+            font-weight: bold;
+        }
+        .option.wrong {
+            border-color: var(--accent);
+            background: #fdedec;
+            color: var(--accent);
+        }
+        .option.disabled {
+            pointer-events: none;
+        }
+        .feedback {
+            margin-top: 15px;
+            padding: 18px;
+            border-radius: 6px;
+            display: none;
+            font-size: 15px;
+            background: #f8f9fa;
+            border-left: 5px solid #ccc;
+        }
+        .highlight { font-weight: bold; color: var(--accent); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Volaria 的 8.0 邏輯排雷特訓</h1>
+        
+        <div class="message-to-student">
+            <b>老師的診斷報告：</b><br>
+            Volaria，妳前面的錯題不是因為單字看不懂，而是掉進了雅思官方的「邏輯陷阱」。<br>
+            1. 妳太依賴尋找「長得一樣的字」，而忽略了「否定詞」與「時間詞」。<br>
+            2. 妳會不由自主地「腦補」文章沒說的話（例如 replace all）。<br>
+            3. 當答案跨越句號或段落時，妳沒有追蹤代名詞（This/They）的習慣。<br>
+            這 4 篇微型訓練，就是專門針對妳的弱點設計的。<b>做題前，請先看標題的【預警】！</b>
+        </div>
+
+        <div id="drills"></div>
+    </div>
+
+    <script>
+        const drills = [
+            {
+                title: "Drill 1: The Chronological Trap (時間錯位)",
+                warning: "注意 Initially 與 Eventually 的區別",
+                // 修复点：将内部的双引号替换为单引号，避免语法冲突
+                text: "When researchers first investigated the sudden collapse of the Bronze Age civilizations in the Eastern Mediterranean, the prevailing theory rested entirely on tectonic activity—specifically, a series of cataclysmic earthquakes. However, comprehensive geological surveys conducted decades later found minimal evidence of such events during that precise timeframe. Ultimately, historians concluded that a 'systems collapse', driven by a combination of prolonged droughts, disrupted trade routes, and subsequent internal rebellions, was the true culprit.",
+                q: "What was the original explanation for the collapse of the Bronze Age civilizations?",
+                options: [
+                    "A. A complex combination of droughts, trade failure, and rebellions.",
+                    "B. Severe seismic events that devastated the region.",
+                    "C. The lack of comprehensive geological surveys."
+                ],
+                answer: 1,
+                explanation: "✅ <b>正確！【治癒：時間錯位病】</b><br>題目問的是 <b>original explanation</b> (最初的解釋)。<br>文章對應的是第一句 <b>the prevailing theory rested entirely on tectonic activity / earthquakes</b>。<br>如果妳選了 A，代表妳又像之前 Hawthorne Effect 那題一樣，拿「最終結論 (Ultimately... concluded)」去回答「最初的假設」。"
+            },
+            {
+                title: "Drill 2: The Keyword & Absolute Word Trap (單字匹配與絕對詞)",
+                warning: "看到 all, entirely, perfectly 請極度警惕",
+                text: "The implementation of urban wind turbines is an appealing concept for sustainable city planning. Engineers proposed integrating miniaturized turbines into skyscrapers to harness high-altitude gusts. While these structures successfully generate supplementary power, early trials demonstrated that they are wholly inadequate for sustaining the grid independently, largely due to the unpredictable nature of urban wind patterns.",
+                q: "The early trials of urban wind turbines showed that...",
+                options: [
+                    "A. they are completely useless for generating electricity in cities.",
+                    "B. they can successfully replace traditional power grids entirely.",
+                    "C. they cannot be solely relied upon to power urban areas."
+                ],
+                answer: 2,
+                explanation: "✅ <b>正確！【治癒：單字匹配與過度推論】</b><br>選項 C 對應 <b>wholly inadequate for sustaining the grid independently</b> (完全不足以獨立維持電網)。<br><b>陷阱分析：</b><br>如果妳選了 A，妳忽略了文章的 <b>successfully generate supplementary power</b> (成功產生輔助電力)。<br>如果妳選了 B (類似妳 P5 錯選的 replace)，妳犯了過度推論的錯，文章明明說的是 inadequate (不足以)。"
+            },
+            {
+                title: "Drill 3: The Pronoun Bridge (代名詞跨句追蹤)",
+                warning: "答案可能在代名詞指代的前一句或後一句",
+                text: "Marine biologists have long been fascinated by the immortal jellyfish, Turritopsis dohrnii. When faced with environmental stress, physical assault, or simply old age, this remarkable organism undergoes a rare biological process known as transdifferentiation. It essentially reverts its cells back to their earliest form—a polyp cyst. <b>They</b> achieve this cellular reprogramming by altering the expression of specific genes, allowing the creature to begin its life cycle anew.",
+                q: "How does the jellyfish manage to reverse its aging process?",
+                options: [
+                    "A. By modifying how its genetic information is expressed.",
+                    "B. By avoiding environmental stress and physical assaults.",
+                    "C. By permanently remaining in the form of a polyp cyst."
+                ],
+                answer: 0,
+                explanation: "✅ <b>正確！【治癒：找不到證據的斷鏈病】</b><br>這題完美模擬了妳 Passage 5 第 2 題的錯誤。題目問「如何做到 (How)」。<br>文章說它經歷 transdifferentiation（妳可能看不懂），然後重點來了：下一句的開頭是 <b>They achieve this... by altering the expression of specific genes</b>。<br>妳必須把 They 指代 jellyfish，this 指代前面的返老還童過程。答案就是 altering gene expression (選項A：modifying genetic information is expressed)。"
+            },
+            {
+                title: "Drill 4: Scientific Metaphor Translation (學術比喻轉換)",
+                warning: "科學術語會被轉換成日常動詞",
+                text: "During the first few years of life, the human brain undergoes rapid synaptic genesis, creating millions of connections between neurons. However, by adolescence, the brain begins an aggressive process of 'synaptic pruning'. Similar to a gardener trimming dead branches to strengthen a tree, the brain eliminates neural pathways that are rarely utilized. This optimization ensures that more energy is directed toward reinforcing the connections that are frequently activated.",
+                q: "The process of 'synaptic pruning' functions to...",
+                options: [
+                    "A. create millions of new connections between neurons rapidly.",
+                    "B. remove inactive brain connections to improve overall efficiency.",
+                    "C. provide more energy to the dead branches of the brain."
+                ],
+                answer: 1,
+                explanation: "✅ <b>正確！【治癒：學術名詞恐懼症】</b><br>文章：<b>eliminates neural pathways that are rarely utilized</b> (消除很少被利用的神經通路)。<br>選項 B：<b>remove inactive brain connections</b> (移除不活躍的大腦連接)。<br>解析：pathways = connections；rarely utilized = inactive。如果妳選了 A，妳又犯了「時間錯位」，A 是生命最初幾年發生的事，不是 pruning 做的。如果選了 C，那就是被字面比喻 (gardener/branches) 騙了。"
+            }
+        ];
+
+        const container = document.getElementById('drills');
+
+        drills.forEach((drill, index) => {
+            const block = document.createElement('div');
+            block.className = 'drill-container';
+
+            const header = document.createElement('div');
+            header.className = 'drill-header';
+            header.innerHTML = `${drill.title} <span class="trap-warning">⚠️ ${drill.warning}</span>`;
+            
+            const textDiv = document.createElement('div');
+            textDiv.className = 'text-area';
+            textDiv.innerHTML = drill.text;
+
+            const qArea = document.createElement('div');
+            qArea.className = 'question-area';
+
+            const qText = document.createElement('div');
+            qText.className = 'question';
+            qText.innerText = `Question ${index + 1}: ${drill.q}`;
+
+            const optionsDiv = document.createElement('div');
+            optionsDiv.className = 'options';
+
+            const feedbackDiv = document.createElement('div');
+            feedbackDiv.className = 'feedback';
+
+            drill.options.forEach((optText, optIndex) => {
+                const optBtn = document.createElement('div');
+                optBtn.className = 'option';
+                optBtn.innerText = optText;
+
+                optBtn.onclick = () => {
+                    Array.from(optionsDiv.children).forEach(child => {
+                        child.classList.remove('correct', 'wrong');
+                        child.classList.add('disabled');
+                    });
+
+                    feedbackDiv.style.display = 'block';
+
+                    if (optIndex === drill.answer) {
+                        optBtn.classList.add('correct');
+                        feedbackDiv.style.borderLeftColor = "var(--success)";
+                        feedbackDiv.innerHTML = drill.explanation;
+                    } else {
+                        optBtn.classList.add('wrong');
+                        optionsDiv.children[drill.answer].classList.add('correct');
+                        feedbackDiv.style.borderLeftColor = "var(--accent)";
+                        feedbackDiv.innerHTML = "❌ <b>妳又掉進同一個陷阱了！請看解析：</b><br><br>" + drill.explanation;
+                    }
+                };
+                optionsDiv.appendChild(optBtn);
+            });
+
+            qArea.appendChild(qText);
+            qArea.appendChild(optionsDiv);
+            qArea.appendChild(feedbackDiv);
+
+            block.appendChild(header);
+            block.appendChild(textDiv);
+            block.appendChild(qArea);
+            container.appendChild(block);
+        });
+    </script>
+</body>
+</html>
